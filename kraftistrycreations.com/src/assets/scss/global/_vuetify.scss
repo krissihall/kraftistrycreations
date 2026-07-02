@@ -1,0 +1,37 @@
+@use "../includes/variables" as v;
+@use "../includes/functions" as f;
+@use "../includes/variables/buttons" as b;
+
+.v-card-subtitle {
+  color: f.shade-color(v.$secondary, 30%);
+}
+
+.v-btn {
+  padding: #{b.$btn-padding-y} #{b.$btn-padding-x};
+}
+
+.v-btn--elevated {
+  background: v.$primary;
+  color: v.$white;
+  transition: all 0.5s ease-in-out;
+  transition-property: background, color;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: f.shade-color(v.$primary, 25%);
+    color: v.$white;
+    text-decoration: none;
+
+    .v-btn__overlay {
+      display: none;
+    }
+  }
+}
+
+.v-slide-group__next,
+.v-slide-group__prev {
+  flex: 0 1 f.rem-calc(25);
+  max-width: f.rem-calc(25);
+  min-width: f.rem-calc(25);
+}

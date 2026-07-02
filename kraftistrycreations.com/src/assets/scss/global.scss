@@ -10,15 +10,17 @@
 @use "global/forms" as *;
 @use "global/collapse" as *;
 @use "global/footer" as *;
+@use "global/nav" as *;
 @use "global/side-nav" as *;
 @use "global/scrollbars" as *;
 @use "global/text" as *;
 @use "global/headers" as *;
+@use "global/vuetify" as *;
 
 @use "homepage/homepage" as *;
 
-@use "global/daisyui/nav-buttons" as *;
-@use "global/daisyui/dark-theme" as *;
-@use "global/daisyui/light-theme" as *;
+// @use "global/daisyui/nav-buttons" as *;
+// @use "global/daisyui/dark-theme" as *;
+// @use "global/daisyui/light-theme" as *;
 
 @use "components/header" as *;

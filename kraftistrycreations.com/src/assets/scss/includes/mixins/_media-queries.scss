@@ -1,0 +1,87 @@
+@use "../variables" as v;
+@use "../functions/breakpoint-max" as ma;
+@use "../functions/breakpoint-min" as mi;
+@use "../functions/breakpoint-next" as n;
+
+// Media of at least the minimum breakpoint width. No query for the smallest breakpoint.
+// Makes the @content apply to the given breakpoint and wider.
+@mixin media-up($name, $breakpoints: v.$grid-breakpoints) {
+  $min: mi.breakpoint-min($name, $breakpoints);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+// Media of at most the maximum breakpoint width. No query for the largest breakpoint.
+// Makes the @content apply to the given breakpoint and narrower.
+@mixin media-down($name, $breakpoints: v.$grid-breakpoints) {
+  $max: ma.breakpoint-max($name, $breakpoints);
+  @if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+// Media that spans multiple breakpoint widths.
+// Makes the @content apply between the min and max breakpoints
+@mixin media-between($lower, $upper, $breakpoints: v.$grid-breakpoints) {
+  $min: mi.breakpoint-min($lower, $breakpoints);
+  $max: ma.breakpoint-max($upper, $breakpoints);
+
+  @if $min != null and $max != null {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max == null {
+    @include media-up($lower, $breakpoints) {
+      @content;
+    }
+  } @else if $min == null {
+    @include media-down($upper, $breakpoints) {
+      @content;
+    }
+  }
+}
+
+// Media between the breakpoint's minimum and maximum widths.
+// No minimum for the smallest breakpoint, and no maximum for the largest one.
+// Makes the @content apply only to the given breakpoint, not viewports any wider or narrower.
+@mixin media-only($name, $breakpoints: v.$grid-breakpoints) {
+  $min:  mi.breakpoint-min($name, $breakpoints);
+  $next: n.breakpoint-next($name, $breakpoints);
+  $max:  ma.breakpoint-max($next, $breakpoints);
+
+  @if $min != null and $max != null {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max == null {
+    @include media-up($name, $breakpoints) {
+      @content;
+    }
+  } @else if $min == null {
+    @include media-down($next, $breakpoints) {
+      @content;
+    }
+  }
+}
+
+// @mixin media($breakpoint) {
+//   // Check if the breakpoint exists in the map
+//   @if map-has-key(v.$breakpoints, $breakpoint) {
+//     $value: map-get(v.$breakpoints, $breakpoint);
+    
+//     @media screen and (min-width: $value) {
+//       @content;
+//     }
+//   } @else {
+//     @error "Unknown breakpoint: `#{$breakpoint}`.";
+//   }
+// }

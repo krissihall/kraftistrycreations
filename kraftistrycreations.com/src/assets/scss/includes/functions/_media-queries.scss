@@ -1,0 +1,16 @@
+@use "../variables" as v;
+
+@each $name, $rules in v.$breakpoints {
+  @mixin #{$name} {
+    // Extract property values cleanly
+    $query-string: "";
+    @each $property, $value in $rules {
+      $query-string: $query-string + "(#{$property}: #{$value}) ";
+    }
+    
+    // Output the compiled media query
+    @media #{$query-string} {
+      @content;
+    }
+  }
+}

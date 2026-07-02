@@ -1,0 +1,21 @@
+@use "../includes/variables" as v;
+@use "../includes/functions" as f;
+
+[data-theme="light"] {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+
+  :root {
+    --#{v.$prefix}bodybg: #{v.$body-bg};
+
+    $body-color:   #{v.$body-color} !default;
+    // $body-bg:      #{v.$body-bg};
+
+    --foreground-rgb: #{f.hexToRGB(v.$black)};
+    --background-start-rgb: #{f.hexToRGB(v.$body-bg)};
+    --background-end-rgb: #{f.hexToRGB(f.shade-color(v.$white, 5%))};
+    --#{v.$prefix}rounded-box-bg: #{v.$rounded-box-bg};
+  }
+}

@@ -50,6 +50,10 @@
         @return rgba(var(--#{v.$prefix}#{$identifier}-color-rgb), var(--#{v.$prefix}#{$target}-opacity));
     }
 
+    @if $identifier == "body" and $target == "border" {
+        @return rgba(var(--#{v.$prefix}#{$identifier}-border-rgb), var(--#{v.$prefix}#{$target}-opacity));
+    }
+
     @else {
         @return rgba(var(--#{v.$prefix}#{$identifier}-rgb), var(--#{v.$prefix}#{$target}-opacity));
     }

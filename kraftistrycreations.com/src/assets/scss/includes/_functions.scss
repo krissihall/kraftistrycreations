@@ -1,4 +1,7 @@
 @forward "variables";
+@forward "functions/breakpoint-max";
+@forward "functions/breakpoint-min";
+@forward "functions/breakpoint-next";
 @forward "functions/divide";
 @forward "functions/color";
 @forward "functions/strip-unit";
@@ -10,3 +13,4 @@
 @forward "functions/hex-to-rgb";
 @forward "functions/rgb-css-var";
 @forward "functions/map-loop";
+// @forward "functions/media-queries";

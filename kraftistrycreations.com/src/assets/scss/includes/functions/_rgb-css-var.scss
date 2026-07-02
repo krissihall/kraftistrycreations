@@ -7,6 +7,10 @@
         @return rgba(var(--#{$prefix}#{$identifier}-color-rgb), var(--#{$prefix}#{$target}-opacity));
     }
 
+    @if $identifier =="body" and $target =="border" {
+        @return rgba(var(--#{$prefix}#{$identifier}-border-rgb), var(--#{$prefix}#{$target}-opacity));
+    }
+
     @else {
         @return rgba(var(--#{$prefix}#{$identifier}-rgb), var(--#{$prefix}#{$target}-opacity));
     }

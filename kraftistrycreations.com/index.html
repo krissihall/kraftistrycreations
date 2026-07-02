@@ -1,25 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-key="Content-Security-Policy" content="script-src 'self' 'unsafe-eval';">
     <title>kraftistrycreations.com</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italiana&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" class="application-root"></div>
     <script type="module" src="/src/main.ts"></script>
+    <script src='https://widgets.sociablekit.com/etsy-shop/widget.js' defer></script>
+    <!-- <script src="https://widgets.sociablekit.com/etsy-reviews/widget.js" defer></script> -->
+    <!-- <script src="https://elfsightcdn.com/platform.js" async></script> -->
+    <!-- <script>
+      (function(){
+      const container=document.currentScript.previousElementSibling;
+      const shop=container.getAttribute('data-shop');
+      const rows=+container.getAttribute('data-rows');
+      const cols=+container.getAttribute('data-cols');
+      const display=container.getAttribute('data-display');
+      const rss='https://www.etsy.com/shop/'+shop+'/rss';
+      const apiUrl='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+      fetch(apiUrl).then(r=>r.json()).then(data=>{
+      const items=data.items.slice(0,rows*cols);
+      const grid=document.createElement('div'); grid.style.display='grid';
+      grid.style.gridTemplateColumns='repeat('+cols+',1fr)'; grid.style.gap='15px';
+      items.forEach(item=>{
+      const div=document.createElement('div'); div.style.border='1px solid #ccc'; div.style.borderRadius='6px'; div.style.padding='10px'; div.style.textAlign='left';
+      const temp=document.createElement('div'); temp.innerHTML=item.description;
+      const imgTag=temp.querySelector('img');
+      let content='<img src="'+(imgTag?imgTag.src:'')+'" style="max-width:100%;border-radius:8px">';
+      if(display==='thumbTitle'){ content+='<br>'+item.title; }
+      div.innerHTML='<a href="'+item.link+'" target="_blank">'+content+'</a>';
+      grid.appendChild(div);
+      });
+      container.appendChild(grid);
+      const footer=document.createElement('div');
+      footer.style.marginTop='10px';
+      footer.style.fontSize='10px';
+      footer.style.textAlign='center';
+      footer.innerHTML='Get your Etsy Feed Generator at <a href="https://kweenbee.com/free-etsy-shop-feed/" target="_blank">KweenBee.com</a>';
+      container.appendChild(footer);
+      });
+      })();
+    </script> -->
+    <!-- <script src="https://www.etsy.com/assets/js/etsy_mini_shop.js" type="text/javascript"></script> -->
+    <!-- <script type="text/javascript">new Etsy.Mini(13697520,'gallery',3,6,0,'https://www.etsy.com');</script> -->
+     <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D6BMBFMRVT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-D6BMBFMRVT');
+    </script>
   </body>
 </html>

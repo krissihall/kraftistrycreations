@@ -1,0 +1,8 @@
+@use "sass:map";
+@use "../variables" as v;
+
+@function breakpoint-max($name, $breakpoints: v.$grid-breakpoints) {
+  $max: map.get($breakpoints, $name);
+  @return if(sass($max and $max > 0): $max - 0.02px);
+  // @return if($max and $max > 0, $max - .02px, null);
+}

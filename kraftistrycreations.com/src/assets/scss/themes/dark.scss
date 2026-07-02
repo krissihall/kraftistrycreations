@@ -1,0 +1,23 @@
+@use "../includes/variables" as v;
+@use "../includes/functions" as f;
+
+[data-theme="dark"] {
+  name: "dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: "dark";
+
+  :root {
+    --#{v.$prefix}bodybg: #{f.tint-color(v.$black, 15%)};
+
+    --foreground-rgb: #{f.hexToRGB(v.$white)};
+    --background-start-rgb: #{f.hexToRGB(f.tint-color(v.$black, 5%))};
+    --background-end-rgb: #{f.hexToRGB(f.shade-color(v.$black, 10%))};
+
+    --#{v.$prefix}info:      #4fc0ff;
+    --#{v.$prefix}success:   #4ed39b;
+    --#{v.$prefix}warning:   #d1ad01;
+    --#{v.$prefix}danger:    #ff8173;
+    --#{v.$prefix}rounded-box-bg: #{v.$form-bg};
+  }
+}

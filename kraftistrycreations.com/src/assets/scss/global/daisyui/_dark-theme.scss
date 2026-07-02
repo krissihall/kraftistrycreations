@@ -1,7 +1,7 @@
-[data-theme="customDark"] {
+[data-theme="dark"] {
   name: "dark";
-  default: true;
-  prefersdark: true;
+  default: false;
+  prefersdark: false;
   color-scheme: "dark";
   --color-base-100: #222;
   --color-base-200: #111;

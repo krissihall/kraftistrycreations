@@ -1,0 +1,38 @@
+@use "../includes/variables" as v;
+@use "../includes/functions" as f;
+
+.navbar {
+    padding: 0;
+
+    .navbar-nav {
+        --bs-navbar-nav-link-padding-x: #{f.rem-calc(24)};
+        --bs-nav-link-padding-y: #{f.rem-calc(12)};
+
+        .nav-link {
+            $link-bg: var(--bs-primary-rbg);
+            background: rgba($link-bg, 0.0);
+            transition: background 0.5s ease-in-out;
+
+            &:hover,
+            &:focus,
+            &:active,
+            &.router-link-active {
+                background: f.tint-color(v.$primary, 25%);
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+.ripple {
+    position: relative;
+
+    .circle {
+        position: absolute;
+        background: rgba(var(--#{v.$prefix}primary-rgb), 0.4);
+        border-radius: 50%; /* Makes the element a perfect circle */
+        transform: scale(0);
+        animation: ripple-effect 0.6s linear;
+        pointer-events: none; /* Prevents the circle from stealing subsequent clicks */
+    }
+}

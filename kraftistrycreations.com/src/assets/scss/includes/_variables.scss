@@ -6,13 +6,15 @@ $base:                 16 !default;
 $max-vw:               1920px !default;
 $max-vh:               1080px !default;
 $max-page-width:       1400px !default;
-$prefix:               "kh-" !default;
+$prefix:               "bs-" !default;
 $container-padding:    32 !default;
 $header-height:        rem.rem-calc(150) !default;
 $header-slim-height:   rem.rem-calc(50) !default;
 $footer-height:        rem.rem-calc(110) !default;
 
 $line-height-base:     1.5 !default;
+
+$link-decoration:      none !default;
 
 // Font Variables
 $default-font:         'Open Sans';
@@ -53,17 +55,20 @@ $spacers: (
 // Global Colors
 $black:              #000 !default;
 $white:              #fff !default;
-$primary:            #ff2577 !default;
+$primary:            #ef80a1 !default;
 $primary-lgt:        col.tint-color($primary, 20%) !default;
 $primary-drk:        col.shade-color($primary, 20%) !default;
-$secondary:          #25ffad !default;
+$secondary:          #4ab6d8 !default;
 $secondary-lgt:      col.tint-color($secondary, 20%) !default;
 $secondary-drk:      col.shade-color($secondary, 20%) !default;
+$tertiary:           #ddd !default;
+$tertiary-lgt:       col.tint-color($tertiary, 20%) !default;
+$tertiary-drk:       col.shade-color($tertiary, 20%) !default;
 
-$info:               col.tint-color(#0075b5, 20%) !default;
-$success:            col.tint-color(#00854d, 20%) !default;
-$warning:            #ffd925 !default;
-$danger:             #f0513f !default;
+$info:               #4fc0ff !default;
+$success:            #4ed39b !default;
+$warning:            #d1ad01 !default;
+$danger:             col.shade-color(#ff8173, 10%) !default;
 
 // Global Fonts
 $light-font:        300;
@@ -98,6 +103,36 @@ $hue-primary-6:       #d125ff !default;
 $hue-primary-7:       #7625ff !default;
 $hue-primary-8:       #252eff !default;
 
+$gray-100:            #f8f9fa !default;
+$gray-200:            #e9ecef !default;
+$gray-300:            #dee2e6 !default;
+$gray-400:            #ced4da !default;
+$gray-500:            #adb5bd !default;
+$gray-600:            #6c757d !default;
+$gray-700:            #495057 !default;
+$gray-800:            #343a40 !default;
+$gray-900:            #212529 !default;
+
+$green:               #198754 !default;
+$green-300:           col.tint-color($green, 40%) !default;
+
+$red:                 #dc3545 !default;
+$red-300:             col.tint-color($red, 40%) !default;
+
+// scss-docs-start carousel-dark-variables
+$carousel-dark-indicator-active-bg:  $black !default; // Deprecated in v5.3.4
+$carousel-dark-caption-color:        $black !default; // Deprecated in v5.3.4
+$carousel-dark-control-icon-filter:  invert(1) grayscale(100) !default; // Deprecated in v5.3.4
+// scss-docs-end carousel-dark-variables
+
+$rounded-box-bg:        $tertiary-lgt !default;
+
+$btn-close-white-filter:     invert(1) grayscale(100%) brightness(200%) !default; // Deprecated in v5.3.4
+
+$link-shade-percentage: 20% !default;
+$code-color:            $hue-primary-5 !default;
+$mark-bg-dark:          $hue-primary-2 !default;
+
 // Theme Colors
 $theme-colors: (
     "primary": $primary,
@@ -106,6 +141,9 @@ $theme-colors: (
     "secondary": $secondary,
     "secondary-lgt": $secondary-lgt,
     "secondary-drk": $secondary-drk,
+    "tertiary": $tertiary,
+    "tertiary-lgt": $tertiary-lgt,
+    "tertiary-drk": $tertiary-drk,
     "black": $black,
     "white": $white,
     "info": $info,
@@ -150,9 +188,13 @@ $link-animation-stroke:    rem.rem-calc(4);
 $link-animation-bg:        $link-color;
 
 // Body Settings
-$body-color:   $white !default;
-$body-bg:      col.tint-color($black, 5%) !default;
+$body-color:   $black !default;
+// $body-bg:      col.tint-color($black, 95%) !default;
+$body-bg:      #BFDCE8 !default;
 $bg-opacity:   1 !default;
+
+$header-bg:    col.tint-color($body-bg, 75%) !default;
+$content-bg:   col.tint-color($body-bg, 50%) !default;
 
 // Default Border Settings
 $border-width:             #{rem.rem-calc(1)} !default;
@@ -182,6 +224,16 @@ $color-contrast-light: $white !default;
 // Form Settings
 $form-bg:      col.tint-color($black, 10%) !default;
 $form-padding: $border-radius-lg !default;
+
+// Breakpoints
+$grid-breakpoints: (
+  xs: 0,
+  sm: #{rem.rem-calc(576)},
+  md: #{rem.rem-calc(768)},
+  lg: #{rem.rem-calc(992)},
+  xl: #{rem.rem-calc(1200)},
+  xxl: #{rem.rem-calc(1400)}
+) !default;
 
 // @forward "variables/colors";
 // @forward "variables/buttons";

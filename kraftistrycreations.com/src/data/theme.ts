@@ -1,0 +1,130 @@
+const theme = {
+    types: [
+        "text", "border", "bg-text", "bg"
+    ],
+    colors: [
+        { "name": "primary", "rgb": "255, 37, 119", "hex": "#ef80a1" },
+        { "name": "primary-lgt", "rgb": "250, 219, 228", "hex": "#fadbe4" },
+        { "name": "primary-drk", "rgb": "228, 37, 94", "hex": "#e4255e" },
+        { "name": "secondary", "rgb": "74, 182, 216", "hex": "#4ab6d8" },
+        { "name": "secondary-lgt", "rgb": "157, 215, 234", "hex": "#9dd7ea" },
+        { "name": "secondary-drk", "rgb": "33, 126, 154", "hex": "#217d9a" },
+        { "name": "tertiary", "rgb": "221, 221, 221", "hex": "#ddd" },
+        { "name": "tertiary-lgt", "rgb": "228, 228, 228", "hex": "#e4e4e4" },
+        { "name": "tertiary-drk", "rgb": "177, 177, 177", "hex": "b1b1b1" },
+        { "name": "black", "rgb": "0, 0, 0", "hex": "#000" },
+        { "name": "white", "rgb": "255, 255, 255", "hex": "#fff" },
+        { "name": "info", "rgb": "79, 192, 255", "hex": "#4fc0ff" },
+        { "name": "success", "rgb": "78, 211, 155", "hex": "#4ed39b" },
+        { "name": "warning", "rgb": "209, 174, 1", "hex": "#d1ad01" },
+        { "name": "danger", "rgb": "255, 83, 64", "hex": "#ff5340" },
+        { "name": "split-primary", "rgb": "255, 37, 119", "hex": "#ff2577" },
+        { "name": "split-secondary", "rgb": "255, 217, 37", "hex": "#ffd925" },
+        { "name": "split-tertiary", "rgb": "37, 206, 255", "hex": "#25ceff" },
+        { "name": "triad-primary", "rgb": "255, 37, 119", "hex": "#ff2577" },
+        { "name": "triad-secondary", "rgb": "119, 255, 37", "hex": "#77ff25" },
+        { "name": "triad-tertiary", "rgb": "37, 119, 255", "hex": "#2577ff" },
+        { "name": "tetrad-primary", "rgb": "255, 37, 119", "hex": "#ff2577" },
+        { "name": "tetrad-secondary", "rgb": "228, 255, 37", "hex": "#e4ff25" },
+        { "name": "tetrad-tertiary", "rgb": "37, 255, 173", "hex": "#25ffad" },
+        { "name": "tetrad-minor", "rgb": "64, 37, 255", "hex": "#4025ff" },
+        { "name": "hue-primary-1", "rgb": "192, 255, 37", "hex": "#c0ff25" },
+        { "name": "hue-primary-2", "rgb": "255, 227, 37", "hex": "#ffe325" },
+        { "name": "hue-primary-3", "rgb": "255, 137, 37", "hex": "#ff8925" },
+        { "name": "hue-primary-4", "rgb": "255, 46, 37", "hex": "#ff2e25" },
+        { "name": "hue-primary", "rgb": "255, 37, 119", "hex": "#ff2577" },
+        { "name": "hue-primary-5", "rgb": "255, 37, 210", "hex": "#ff25d2" },
+        { "name": "hue-primary-6", "rgb": "209, 37, 255", "hex": "#d125ff" },
+        { "name": "hue-primary-7", "rgb": "118, 37, 255", "hex": "#7625ff" },
+        { "name": "hue-primary-8", "rgb": "37, 46, 255", "hex": "#252eff" }
+    ]};
+
+const emphasis = {
+    types: [
+        "text", "bg",
+    ],
+    colors: [
+        { "name": "primary", "rgb": "95, 51, 64", "hex": "#5f3340" },
+        { "name": "primary-lgt", "rgb": "96, 61, 71", "hex": "#603d47" },
+        { "name": "primary-drk", "rgb": "76, 40, 51", "hex": "#4c2833" },
+        { "name": "secondary", "rgb": "29, 72, 86", "hex": "#1d4856" },
+        { "name": "secondary-lgt", "rgb": "44, 78, 89", "hex": "#2c4e59" },
+        { "name": "secondary-drk", "rgb": "23, 58, 69", "hex": "#173a45" },
+        { "name": "tertiary", "rgb": "88, 88, 88", "hex": "#585858" },
+        { "name": "tertiary-lgt", "rgb": "91, 91, 91", "hex": "#5b5b5b" },
+        { "name": "tertiary-drk", "rgb": "70, 70, 70", "hex": "#464646" },
+        { "name": "black", "rgb": "0, 0, 0", "hex": "black" },
+        { "name": "white", "rgb": "102, 102, 102", "hex": "#666" },
+        { "name": "info", "rgb": "31, 76, 102", "hex": "#1f4c66" },
+        { "name": "success", "rgb": "31, 84, 62", "hex": "#1f543e" },
+        { "name": "warning", "rgb": "83, 69, 0", "hex": "#534500" },
+        { "name": "danger", "rgb": "91, 46, 41", "hex": "#5b2e29" },
+        { "name": "split-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "split-secondary", "rgb": "", "hex": "#66570f" },
+        { "name": "split-tertiary", "rgb": "", "hex": "#0f5266" },
+        { "name": "triad-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "triad-secondary", "rgb": "", "hex": "#30660f" },
+        { "name": "triad-tertiary", "rgb": "", "hex": "#0f3066" },
+        { "name": "tetrad-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "tetrad-secondary", "rgb": "", "hex": "#5b660f" },
+        { "name": "tetrad-tertiary", "rgb": "", "hex": "#0f6645" },
+        { "name": "tetrad-minor", "rgb": "", "hex": "#1a0f66" },
+        { "name": "hue-primary-1", "rgb": "", "hex": "#4d660f" },
+        { "name": "hue-primary-2", "rgb": "", "hex": "#665b0f" },
+        { "name": "hue-primary-3", "rgb": "", "hex": "#66370f" },
+        { "name": "hue-primary-4", "rgb": "", "hex": "#66120f" },
+        { "name": "hue-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "hue-primary-5", "rgb": "", "hex": "#660f54" },
+        { "name": "hue-primary-6", "rgb": "", "hex": "#540f66" },
+        { "name": "hue-primary-7", "rgb": "", "hex": "#2f0f66" },
+        { "name": "hue-primary-8", "rgb": "", "hex": "#0f1266" }
+    ]
+};
+
+const subtle = {
+    types: [
+        "bg", "border"
+    ],
+    colors: [
+        { "name": "primary", "rgb": "251, 229, 236", "hex": "#fbe5ec" },
+        { "name": "primary-lgt", "rgb": "252, 234, 239", "hex": "#fceaef" },
+        { "name": "primary-drk", "rgb": "242, 224, 229", "hex": "#f2e0e5" },
+        { "name": "secondary", "rgb": "218, 240, 247", "hex": "#daf0f7" },
+        { "name": "secondary-lgt", "rgb": "226, 243, 248", "hex": "#e2f3f8" },
+        { "name": "secondary-drk", "rgb": "215, 233, 238", "hex": "#d7e9ee" },
+        { "name": "tertiary", "rgb": "248, 248, 248", "hex": "#f8f8f8" },
+        { "name": "tertiary-lgt", "rgb": "249, 249, 249", "hex": "#f9f9f9" },
+        { "name": "tertiary-drk", "rgb": "239, 239, 239", "hex": "#efefef" },
+        { "name": "black", "rgb": "0, 0, 0", "hex": "black" },
+        { "name": "white", "rgb": "121, 121, 121", "hex": "#666" },
+        { "name": "info", "rgb": "219, 242, 255", "hex": "#dbf2ff" },
+        { "name": "success", "rgb": "219, 246, 235", "hex": "#dbf6eb" },
+        { "name": "warning", "rgb": "245, 238, 204", "hex": "#f5eecc" },
+        { "name": "danger", "rgb": "249, 227, 224", "hex": "#f9e3e0" },
+        { "name": "split-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "split-secondary", "rgb": "", "hex": "#66570f" },
+        { "name": "split-tertiary", "rgb": "", "hex": "#0f5266" },
+        { "name": "triad-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "triad-secondary", "rgb": "", "hex": "#30660f" },
+        { "name": "triad-tertiary", "rgb": "", "hex": "#0f3066" },
+        { "name": "tetrad-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "tetrad-secondary", "rgb": "", "hex": "#5b660f" },
+        { "name": "tetrad-tertiary", "rgb": "", "hex": "#0f6645" },
+        { "name": "tetrad-minor", "rgb": "", "hex": "#1a0f66" },
+        { "name": "hue-primary-1", "rgb": "", "hex": "#4d660f" },
+        { "name": "hue-primary-2", "rgb": "", "hex": "#665b0f" },
+        { "name": "hue-primary-3", "rgb": "", "hex": "#66370f" },
+        { "name": "hue-primary-4", "rgb": "", "hex": "#66120f" },
+        { "name": "hue-primary", "rgb": "", "hex": "#660f30" },
+        { "name": "hue-primary-5", "rgb": "", "hex": "#660f54" },
+        { "name": "hue-primary-6", "rgb": "", "hex": "#540f66" },
+        { "name": "hue-primary-7", "rgb": "", "hex": "#2f0f66" },
+        { "name": "hue-primary-8", "rgb": "", "hex": "#0f1266" }
+    ]
+};
+
+export {
+    theme,
+    emphasis,
+    subtle
+};

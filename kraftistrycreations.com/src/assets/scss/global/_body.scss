@@ -3,7 +3,7 @@
 
 // Body Styles
 body {
-    background: f.tint-color(v.$black, 15%);
+    background: var(--#{v.$prefix}bodybg);
     font-family: var(--#{v.$prefix}font-family);
     font-size: f.rem-calc(16);
     font-weight: var(--#{v.$prefix}regular-font);
@@ -16,9 +16,10 @@ body {
     .application-root {
         align-items: center;
         display: flex;
+        flex-direction: column;
         height: 100vh;
         overflow: hidden;
-        justify-content: center;
+        justify-content: flex-start;
         position: relative;
         scroll-behavior: smooth;
         width: 100vw;
@@ -26,16 +27,24 @@ body {
     }
 
     .content-container {
-        height: calc(100vh - (#{v.$header-height} + (#{f.rem-calc(12) * 2}) ));
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - #{v.$header-height});
         overflow-y: overlay;
         overflow-x: hidden;
+        padding-top: f.rem-calc(24);
         position: inherit;
+        width: 100%;
         z-index: 2;
 
         &.slim {
             height: calc(100vh - (#{v.$header-slim-height} + (#{f.rem-calc(12) * 2}) ));
         }
     }
+}
+
+.content-bg {
+    background: v.$content-bg;
 }
 
 .container-fluid {
@@ -53,8 +62,8 @@ body {
 }
 
 .rounded-box {
-    --rounded-box: #{v.$border-radius};
-    background: v.$form-bg;
+    border-radius: var(--#{v.$prefix}rounded-box);
+    background: var(--#{v.$prefix}rounded-box-bg);
     padding: f.rem-calc(24);
 }
 
@@ -65,4 +74,8 @@ p {
 .hide {
     display: none;
     height: 0 !important;
+}
+
+header {
+    width: 100%;
 }

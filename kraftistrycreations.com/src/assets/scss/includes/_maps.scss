@@ -242,6 +242,15 @@ $utilities-border-subtle: (
   "hue-primary-8-subtle": var(--#{v.$prefix}hue-primary-8-border-subtle)
 ) !default;
 
+$utilities-border-subtle: map.merge(
+  $utilities-colors,
+  (
+    "black": to-rgb(v.$black),
+    "white": to-rgb(v.$white)
+  )
+) !default;
+$utilities-border-subtle-colors: m.map-loop($utilities-border-subtle, rgba-css, "$key", "border") !default;
+
 $utilities-links: map.merge(
   $utilities-colors,
   (

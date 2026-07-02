@@ -2,6 +2,7 @@
 @use "../includes/functions" as f;
 
 header {
+    background-color: v.$header-bg;
     z-index: 1000;
     height: v.$header-height;
     transition: height 0.5s ease-in-out;

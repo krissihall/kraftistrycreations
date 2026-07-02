@@ -1,0 +1,12 @@
+@use "sass:map";
+@use "../variables" as v;
+
+@function breakpoint-next(
+  $name, 
+  $breakpoints: v.$grid-breakpoints, 
+  $breakpoint-names: map-keys($breakpoints)
+) {
+  $n: index($breakpoint-names, $name);
+  @return if(sass($n < length($breakpoint-names)): nth($breakpoint-names, $n + 1));
+  // @return if($n < length($breakpoint-names), nth($breakpoint-names, $n + 1), null);
+}

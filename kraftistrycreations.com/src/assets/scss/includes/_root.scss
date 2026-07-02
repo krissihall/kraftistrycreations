@@ -7,9 +7,13 @@
 
 :root {
     // Tailwind Var Overrides
-    --foreground-rgb: #{f.hexToRGB(v.$white)};
-    --background-start-rgb: #{f.hexToRGB(f.tint-color(v.$black, 5%))};
-    --background-end-rgb: #{f.hexToRGB(f.shade-color(v.$black, 10%))};
+    --foreground-rgb: #{f.hexToRGB(v.$black)};
+    --background-start-rgb: #{f.hexToRGB(f.tint-color(v.$white, 10%))};
+    --background-end-rgb: #{f.hexToRGB(f.shade-color(v.$white, 5%))};
+    --#{v.$prefix}rounded-box-bg: #{v.$rounded-box-bg};
+    --#{v.$prefix}rounded-box: #{v.$border-radius};
+
+    --#{v.$prefix}bodybg: #{v.$body-bg};
 
     --base: #{v.$base};
 
@@ -48,6 +52,22 @@
         --#{v.$prefix}#{$color}-rgb: #{$value};
     }
 
+    // @each $color, $value in v.$theme-colors {
+    //     --#{v.$prefix}#{$color}-subtle: #{$value};
+    // }
+
+    // @each $color, $value in m.$theme-colors-rgb {
+    //     --#{v.$prefix}#{$color}-subtle-rgb: #{$value};
+    // }
+    
+    // @each $color, $value in v.$theme-colors {
+    //     --#{v.$prefix}#{$color}-emphasis: #{$value};
+    // }
+
+    // @each $color, $value in m.$theme-colors-rgb {
+    //     --#{v.$prefix}#{$color}-emphasis-rgb: #{$value};
+    // }
+
     @each $color, $value in v.$theme-colors {
         --#{v.$prefix}#{$color}-text-emphasis: #{f.shade-color($value, v.$emphasis)};
     }
@@ -67,4 +87,8 @@
     @each $color, $value in m.$grayscale-rgb {
         --#{v.$prefix}#{$color}-rgb: #{$value};
     }
+}
+
+@media (prefers-color-scheme: light) {
+
 }
